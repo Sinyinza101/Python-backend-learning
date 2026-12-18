@@ -59,14 +59,14 @@ def linked_list_to_list(node):
 
 def get_last_node(node):
     current = node
-    while hasattr(current, "next") and current.next:
+    while current.next:
         current = current.next
     return current
 
 def linked_list_to_str(node):
     current = node
     linked_list_str = ""
-    while current and hasattr(current,"val"):
+    while current:
         linked_list_str += current.val + " -> "
         current = current.next
     return linked_list_str
@@ -74,7 +74,7 @@ def linked_list_to_str(node):
 def main():
     passed = 0
     failed = 0
-    linked_list = Node("Evelyn Moss")
+    linked_list = Node("Evelyn Moss") #creates the head/first node
     skipped = len(submit_cases) - len(test_cases)
     for test_case in test_cases:
         correct = test(linked_list,*test_case)
